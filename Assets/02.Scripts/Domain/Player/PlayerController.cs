@@ -29,6 +29,7 @@ namespace Domain.Player
         private DashController _dashController;
         private AttackController _attackController;
         private Coroutine _hitRoutine;
+        private bool _hasPendingHitReaction;
         private static readonly int HitState = Animator.StringToHash("Base Layer.Player_HIT");
         public bool IsHitReacting { get; private set; }
         private Rigidbody2D _rb;
@@ -190,14 +191,37 @@ namespace Domain.Player
             OnHealthChanged?.Invoke(currentHealth, maxHealth);
             Debug.Log($"[PlayerController] Took {damageInfo.damage} damage from {damageInfo.attacker?.name}. HP: {currentHealth}/{maxHealth}");
 
+            bool isAttacking = _attackController != null && _attackController.IsAttacking;
+            if (isAttacking)
+            {
+                damageInfo.knockbackForce = 0f;
+                damageInfo.hitStopDuration = 0f;
+            }
+
             hitReaction?.OnHit(damageInfo);
-            PlayHitReaction();
+
+            if (isAttacking)
+                _hasPendingHitReaction = currentHealth > 0f;
+            else
+                PlayHitReaction();
 
             if (currentHealth <= 0)
             {
+                _attackController?.CancelAttack();
                 Die();
             }
         }
+
+        internal void PlayPendingHitReaction()
+        {
+            if (!_hasPendingHitReaction) return;
+            ClearPendingHitReaction();
+            if (isActiveAndEnabled && currentHealth > 0f &&
+                (_dashController == null || !_dashController.IsDashing))
+                PlayHitReaction();
+        }
+
+        internal void ClearPendingHitReaction() => _hasPendingHitReaction = false;
 
         private void PlayHitReaction()
         {
@@ -234,6 +258,7 @@ namespace Domain.Player
 
         private void OnDisable()
         {
+            ClearPendingHitReaction();
             if (_hitRoutine != null) StopCoroutine(_hitRoutine);
             _hitRoutine = null;
             IsHitReacting = false;

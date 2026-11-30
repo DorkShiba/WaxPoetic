@@ -100,9 +100,15 @@ namespace Domain.Player
         public void FinishAttack(int attackId)
         {
             if (!IsAttacking || attackId != activeAttack) return;
-            CancelAttack();
+            EndAttack();
+            player?.PlayPendingHitReaction();
         }
         public void CancelAttack()
+        {
+            EndAttack();
+            player?.ClearPendingHitReaction();
+        }
+        private void EndAttack()
         {
             if (hitboxes != null)
                 foreach (var box in hitboxes)
