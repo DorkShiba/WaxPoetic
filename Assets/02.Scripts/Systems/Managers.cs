@@ -49,6 +49,10 @@ namespace Systems
 
         PoolingManager _pooling = new();
         public static PoolingManager Pooling { get { return Instance?._pooling; } }
+
+        TimeTable _timeTable = new();
+        public static TimeTable Table { get { return Instance?._timeTable; } }
+
         #endregion
 
         public static PlayerController Player {
