@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dc44d3e7bf535d49b0ca616841212fc, type: 3}
+  m_Name: Dialogues
+  m_EditorClassIdentifier: Assembly-CSharp::Dialogues
+  OpeningList:
+  - order: 1
+    dialogue: "\uC2DC\uACE8\uC758 \uC791\uC740 \uD559\uAD50, \uD48D\uC6D4\uACE0\uB4F1\uD559\uAD50.\n\uADF8
+      \uC8FC\uBCC0\uC5D0\uB294 \uAC15\uC544\uC9C0 \uD55C \uB9C8\uB9AC\uAC00 \uC0B4\uACE0
+      \uC788\uC5C8\uC2B5\uB2C8\uB2E4."
+    imageNum: 1
+  - order: 2
+    dialogue: "\uD559\uC0DD\uB4E4\uC740 \uAC15\uC544\uC9C0\uC5D0\uAC8C \uBA39\uC744
+      \uAC83\uC744 \uB098\uB220\uC8FC\uACE0,\n\uC5B8\uC81C\uB098 \uB530\uB73B\uD558\uAC8C
+      \uB300\uD574\uC8FC\uC5C8\uC2B5\uB2C8\uB2E4."
+    imageNum: 2
+  - order: 3
+    dialogue: "\uD558\uC9C0\uB9CC \uD559\uAD50 \uC548\uC5D0\uC11C \uD559\uC0DD\uB4E4\uC740\n\uBD80\uB2F9\uD55C
+      \uADDC\uCE59\uACFC \uD3ED\uB825\uC5D0 \uC2DC\uB2EC\uB9AC\uACE0 \uC788\uC5C8\uC2B5\uB2C8\uB2E4."
+    imageNum: 3
+  - order: 4
+    dialogue: "\uAC15\uC544\uC9C0\uB294 \uB9E4\uC77C \uBC24 \uC0DD\uAC01\uD588\uC5B4\uC694."
+    imageNum: 4
+  - order: 5
+    dialogue: "\"\uB0B4\uAC00 \uC800 \uD559\uAD50\uC5D0 \uB4E4\uC5B4\uAC08 \uC218
+      \uC788\uB2E4\uBA74\u2026\u2026.\""
+    imageNum: 4
+  - order: 6
+    dialogue: "\"\uC544\uC774\uB4E4\uC744 \uC704\uD574 \uD559\uAD50\uB97C \uBC14\uAFC0
+      \uD150\uB370.\""
+    imageNum: 4
+  - order: 7
+    dialogue: "\uADF8 \uC21C\uAC04, \uC5B4\uB514\uC120\uAC00 \uC694\uC815\uC774 \uB098\uD0C0\uB0AC\uC2B5\uB2C8\uB2E4."
+    imageNum: 5
+  - order: 8
+    dialogue: "\"\uADF8\uB807\uB2E4\uBA74 \uB124\uAC00 \uC9C1\uC811 \uD559\uC0DD\uC774
+      \uB418\uC5B4\uBCF4\uB834.\""
+    imageNum: 5
+  - order: 9
+    dialogue: "\uC694\uC815\uC758 \uB9C8\uBC95\uC73C\uB85C \uAC15\uC544\uC9C0\uB294\n\uC0AC\uB78C\uCC98\uB7FC
+      \uAC77\uACE0 \uB9D0\uD560 \uC218 \uC788\uAC8C \uB418\uC5C8\uC2B5\uB2C8\uB2E4."
+    imageNum: 5
+  - order: 10
+    dialogue: "\uAC8C\uB2E4\uAC00, \uC785\uD559\uC5D0 \uD544\uC694\uD55C \uBAA8\uB4E0
+      \uC900\uBE44\uB3C4\n\uD568\uAED8 \uC774\uB8E8\uC5B4\uC84C\uC2B5\uB2C8\uB2E4."
+    imageNum: 5
+  - order: 11
+    dialogue: "\uADF8\uB9AC\uACE0 \uC785\uD559\uC2DD \uB0A0. \n\uD559\uAD50\uB97C
+      \uBC14\uAFB8\uAE30 \uC704\uD55C \uAC15\uC544\uC9C0\uC758 \uCCAB \uD559\uAD50\uC0DD\uD65C\uC774
+      \uC2DC\uC791\uB418\uC5C8\uC2B5\uB2C8\uB2E4."
+    imageNum: 6
+  DialogueList:
+  - id: TEST1
+    dialogue: test
+    speakerName: TestMan

@@ -1,0 +1,66 @@
+{
+  "Opening": [
+    {
+      "order:int": 1,
+      "dialogue:text": "시골의 작은 학교, 풍월고등학교.\n그 주변에는 강아지 한 마리가 살고 있었습니다.",
+      "imageNum:int": 1
+    },
+    {
+      "order:int": 2,
+      "dialogue:text": "학생들은 강아지에게 먹을 것을 나눠주고,\n언제나 따뜻하게 대해주었습니다.",
+      "imageNum:int": 2
+    },
+    {
+      "order:int": 3,
+      "dialogue:text": "하지만 학교 안에서 학생들은\n부당한 규칙과 폭력에 시달리고 있었습니다.",
+      "imageNum:int": 3
+    },
+    {
+      "order:int": 4,
+      "dialogue:text": "강아지는 매일 밤 생각했어요.",
+      "imageNum:int": 4
+    },
+    {
+      "order:int": 5,
+      "dialogue:text": "\"내가 저 학교에 들어갈 수 있다면…….\"",
+      "imageNum:int": 4
+    },
+    {
+      "order:int": 6,
+      "dialogue:text": "\"아이들을 위해 학교를 바꿀 텐데.\"",
+      "imageNum:int": 4
+    },
+    {
+      "order:int": 7,
+      "dialogue:text": "그 순간, 어디선가 요정이 나타났습니다.",
+      "imageNum:int": 5
+    },
+    {
+      "order:int": 8,
+      "dialogue:text": "\"그렇다면 네가 직접 학생이 되어보렴.\"",
+      "imageNum:int": 5
+    },
+    {
+      "order:int": 9,
+      "dialogue:text": "요정의 마법으로 강아지는\n사람처럼 걷고 말할 수 있게 되었습니다.",
+      "imageNum:int": 5
+    },
+    {
+      "order:int": 10,
+      "dialogue:text": "게다가, 입학에 필요한 모든 준비도\n함께 이루어졌습니다.",
+      "imageNum:int": 5
+    },
+    {
+      "order:int": 11,
+      "dialogue:text": "그리고 입학식 날. \n학교를 바꾸기 위한 강아지의 첫 학교생활이 시작되었습니다.",
+      "imageNum:int": 6
+    }
+  ],
+  "Dialogue": [
+    {
+      "id:string": "TEST1",
+      "dialogue:text": "test",
+      "speakerName:string": "TestMan"
+    }
+  ]
+}

@@ -53,6 +53,9 @@ namespace Systems
         TimeTable _timeTable = new();
         public static TimeTable Table { get { return Instance?._timeTable; } }
 
+        DialogueManager _dialogue = new();
+        public static DialogueManager Dialogue { get { return Instance?._dialogue; } }
+
         #endregion
 
         public static PlayerController Player {
@@ -114,6 +117,7 @@ namespace Systems
             s_instance._pooling.Init();
             s_instance._sound.Init();
             s_instance._scene.Init();
+            s_instance._dialogue.Init();
         }
 
         public static Coroutine StartCoroutineManager(Func<IEnumerator> func) {
