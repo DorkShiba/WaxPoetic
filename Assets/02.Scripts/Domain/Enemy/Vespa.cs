@@ -8,10 +8,6 @@ namespace Domain.Enemy
         [SerializeField] private Transform target;
         [SerializeField] private EnemyAttackSettings[] attacks = { new EnemyAttackSettings() };
         private float[] readyAt;
-        [Header("Target pursuit")]
-        [SerializeField, Min(0f)] private float detectionRadius = 3f;
-        [SerializeField, Min(0f)] private float disengageRadius = 5f;
-        [SerializeField, Min(0f)] private float chaseSpeed = 2f;
         private bool targetAcquired;
         [Header("Behaviour selection")]
         [SerializeField] private Vector2 idleDuration = new Vector2(1f, 3f);
@@ -19,7 +15,6 @@ namespace Domain.Enemy
         [SerializeField, Min(0f)] private float idleWeight = 1f;
         [SerializeField, Min(0f)] private float walkWeight = 1f;
         [SerializeField, Min(0f)] private float wanderRadius = 3f;
-        [SerializeField, Min(0f)] private float moveSpeed = 1f;
         [SerializeField, Min(0.01f)] private float arrivalDistance = 0.1f;
         [Tooltip("Solid obstacle layers only; exclude Player, Enemy and Item.")]
         [SerializeField] private LayerMask obstacleLayers;
@@ -27,6 +22,8 @@ namespace Domain.Enemy
         private Vector2 destination;
         private float chooseAt;
         private bool resumeWithIdle;
+
+        private float MoveSpeed => Data != null ? Data.Spd : 1f;
 
         protected override void Start()
         {
@@ -81,7 +78,7 @@ namespace Domain.Enemy
                 return;
             }
             if (Time.time < chooseAt) return;
-            float walk = wanderRadius > 0f && moveSpeed > 0f ? Mathf.Max(0f, walkWeight) : 0f;
+            float walk = wanderRadius > 0f && MoveSpeed > 0f ? Mathf.Max(0f, walkWeight) : 0f;
             float idle = Mathf.Max(0f, idleWeight);
             float choice = Random.value * (idle + walk);
             if (walk > 0f && choice >= idle)
@@ -104,7 +101,7 @@ namespace Domain.Enemy
                     resumeWithIdle = true;
                     return;
                 }
-                MoveTowards(GetApproachDestination(), chaseSpeed);
+                MoveTowards(GetApproachDestination(), MoveSpeed);
                 return;
             }
             if (State != EnemyState.Moving) return;
@@ -116,7 +113,7 @@ namespace Domain.Enemy
                 BeginIdle();
                 return;
             }
-            if (!MoveTowards(destination, moveSpeed)) BeginIdle();
+            if (!MoveTowards(destination, MoveSpeed)) BeginIdle();
         }
 
         private bool MoveTowards(Vector2 goal, float speed)
@@ -141,6 +138,8 @@ namespace Domain.Enemy
             if (target == null || !target.gameObject.activeInHierarchy)
                 return targetAcquired = false;
             float distance = Vector2.Distance(transform.position, target.position);
+            float detectionRadius = Data != null ? Data.DetectionRadius : 3f;
+            float disengageRadius = Data != null ? Data.DisengageRadius : 5f;
             float radius = targetAcquired ? Mathf.Max(detectionRadius, disengageRadius) : detectionRadius;
             return targetAcquired = distance <= radius;
         }
@@ -209,7 +208,7 @@ namespace Domain.Enemy
         protected override void Die()
         {
             Debug.Log("[Vespa] Health depleted. Resetting health.");
-            currentHealth = maxHealth;
+            currentHealth = MaxHealth;
             State = EnemyState.Idle;
         }
     }

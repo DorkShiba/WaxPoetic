@@ -1,6 +1,7 @@
 using UnityEngine;
 using Interfaces;
 using Domain.Combat;
+using GameData;
 
 namespace Domain.Enemy
 {
@@ -13,9 +14,12 @@ namespace Domain.Enemy
     [RequireComponent(typeof(HitReactionController))]
     public abstract partial class EnemyBase : Systems.Poolable, ICombatant
     {
-        [SerializeField] protected float maxHealth = 1000f;
+        [SerializeField] private EnemyData enemyData;
         [SerializeField] protected float currentHealth;
         [SerializeField] protected HitReactionController hitReaction;
+
+        protected EnemyData Data => enemyData;
+        protected float MaxHealth => Data != null ? Data.MaxHP : 1000f;
 
         protected virtual void Awake()
         {
@@ -25,7 +29,7 @@ namespace Domain.Enemy
 
         protected virtual void Start()
         {
-            currentHealth = maxHealth;
+            currentHealth = MaxHealth;
         }
 
         public virtual void TakeDamage(DamageInfo damageInfo)
@@ -35,7 +39,7 @@ namespace Domain.Enemy
             bool interrupt = State != EnemyState.Attacking || currentAttack == null || currentAttack.interruptible;
             if (interrupt) EnterHitState();
             currentHealth -= damageInfo.damage;
-            Debug.Log($"[{GetType().Name}] Took {damageInfo.damage} dmg at point {damageInfo.hitPoint} from {damageInfo.attacker?.name}. HP remaining: {currentHealth}/{maxHealth}");
+            Debug.Log($"[{GetType().Name}] Took {damageInfo.damage} dmg at point {damageInfo.hitPoint} from {damageInfo.attacker?.name}. HP remaining: {currentHealth}/{MaxHealth}");
 
             // Suppress knockback if the enemy is mid-attack and knockback is disabled for that pattern.
             var info = damageInfo;
