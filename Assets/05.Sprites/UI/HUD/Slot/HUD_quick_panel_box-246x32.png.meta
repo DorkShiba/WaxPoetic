@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c983333a24f06234bbddc5c8267bbe06
+guid: dabd246410678804e907ca02d77724d2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2901853925810455249
-    second: HUD_item_slot_frame-22x22_0
+      213: 5837536441442655295
+    second: HUD_quick_panel_box-246x32_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,8 +51,8 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 24
-  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 5, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -126,23 +126,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: HUD_item_slot_frame-22x22_0
+      name: HUD_quick_panel_box-246x32_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 22
-        height: 22
+        width: 246
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1d2410655c4754820800000000000000
-      internalID: 2901853925810455249
+      spriteID: f3c56930778130150800000000000000
+      internalID: 5837536441442655295
       vertices: []
       indices: 
       edges: []
@@ -152,7 +152,7 @@ TextureImporter:
     physicsShape: []
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
-    internalID: 0
+    internalID: 1537655665
     vertices: []
     indices: 
     edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      HUD_item_slot_frame-22x22_0: 2901853925810455249
+      HUD_quick_panel_box-246x32_0: 5837536441442655295
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
