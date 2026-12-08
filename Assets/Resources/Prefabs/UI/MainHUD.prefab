@@ -436,6 +436,7 @@ GameObject:
   - component: {fileID: 1567902310582543854}
   - component: {fileID: 3768734891132578592}
   - component: {fileID: 8187790020479103595}
+  - component: {fileID: 17979584322411654}
   m_Layer: 5
   m_Name: MainHUD
   m_TagString: Untagged
@@ -527,6 +528,18 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &17979584322411654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1656224634935084801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a659d7dae8cacae4bbb33ec7b3ddc879, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UI::UI.MainHUD
 --- !u!1 &1843513231849508427
 GameObject:
   m_ObjectHideFlags: 0
@@ -1170,6 +1183,7 @@ GameObject:
   - component: {fileID: 404792795536094947}
   - component: {fileID: 344056808315922211}
   - component: {fileID: 1501245001188534713}
+  - component: {fileID: 317222258045446458}
   m_Layer: 5
   m_Name: StaminaBarFrame
   m_TagString: Untagged
@@ -1288,6 +1302,18 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &317222258045446458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4615913960341338231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9965661318ed3954dad9a849f6c39763, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UI::UI.GaugeUI
 --- !u!1 &5477272982277004596
 GameObject:
   m_ObjectHideFlags: 0
@@ -1300,6 +1326,7 @@ GameObject:
   - component: {fileID: 4821779890999286935}
   - component: {fileID: 9005452653580743413}
   - component: {fileID: 990480354921431070}
+  - component: {fileID: 2005389063886139479}
   m_Layer: 5
   m_Name: HPBarFrame
   m_TagString: Untagged
@@ -1418,6 +1445,18 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2005389063886139479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5477272982277004596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9965661318ed3954dad9a849f6c39763, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UI::UI.GaugeUI
 --- !u!1 &6391307120980223536
 GameObject:
   m_ObjectHideFlags: 0
@@ -1862,6 +1901,7 @@ GameObject:
   - component: {fileID: 1827739900912319435}
   - component: {fileID: 4641972254828515082}
   - component: {fileID: 6101473533502289567}
+  - component: {fileID: 6178695876569613436}
   m_Layer: 5
   m_Name: EXPBarFrame
   m_TagString: Untagged
@@ -1979,6 +2019,18 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6178695876569613436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8614231223460963218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9965661318ed3954dad9a849f6c39763, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WasPoetic::UI.EXPBarUI
 --- !u!1001 &3100436396853053992
 PrefabInstance:
   m_ObjectHideFlags: 0
