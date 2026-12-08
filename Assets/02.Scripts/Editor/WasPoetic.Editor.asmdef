@@ -1,8 +1,8 @@
 {
-    "name": "WasPoetic.Editor",
+    "name": "WaxPoetic.Editor",
     "rootNamespace": "",
     "references": [
-        "WasPoetic"
+        "WaxPoetic"
     ],
     "includePlatforms": [
         "Editor"
