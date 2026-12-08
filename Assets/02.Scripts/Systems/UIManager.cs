@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using System.Collections.Generic;
 using TMPro;
-using UI;
+using Interfaces;
 
 namespace Systems
 {
@@ -52,7 +52,7 @@ namespace Systems
             }
         }
 
-        public T InstantiateUI<T>(Transform parent = null, string name = null) where T : BaseUI
+        public T InstantiateUI<T>(Transform parent = null, string name = null) where T : Component, IBaseUI
         {
             if (string.IsNullOrEmpty(name))
                 name = typeof(T).Name;
@@ -62,7 +62,7 @@ namespace Systems
                 parent = dict_uiCanvases.ContainsKey(name) ? dict_uiCanvases[name].transform : Root;
             }
             else if (parent != Root && parent.IsChildOf(Root) == false)
-                return null;
+                return default(T);
 
             GameObject go;
             if (dict_uiPrefabs.TryGetValue(name, out GameObject prefab))
@@ -73,7 +73,7 @@ namespace Systems
             else
             {
                 Debug.LogError($"[UIManager] 프리팹 캐시에 {name}이(가) 없습니다. Resources/Prefabs/UI 폴더를 확인하세요.");
-                return null;
+                return default(T);
             }
 
             T ui = go.GetComponent<T>();
@@ -83,7 +83,7 @@ namespace Systems
             return ui;
         }
 
-        public void DestroyUI(BaseUI ui)
+        public void DestroyUI(IBaseUI ui)
         {
             if (ui != null)
             {
@@ -91,7 +91,7 @@ namespace Systems
             }
         }
 
-        public T GetUIByName<T>(string name) where T : BaseUI
+        public T GetUIByName<T>(string name) where T : Component, IBaseUI
         {
             T ui = Util.FindChild<T>(Root.gameObject, name, true);
             return ui;

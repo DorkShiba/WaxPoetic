@@ -5,42 +5,44 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
 namespace UI {
-    public abstract class BaseUI : MonoBehaviour {
-        protected Dictionary<Type, UnityEngine.Object[]> _objects = new Dictionary<Type, UnityEngine.Object[]>();
+    public abstract class BaseUI : MonoBehaviour, Interfaces.IBaseUI {
+        protected Dictionary<Type, object[]> _objects = new Dictionary<Type, object[]>();
         public abstract void Init();
 
         public virtual void Open() { }
         public virtual void Close() { }
 
-        protected void Bind<T>(Type type) where T : UnityEngine.Object {
+        public void setAnchoredPosition(Vector2 anchoredPosition)
+        {
+            RectTransform rectTransform = gameObject.GetComponent<RectTransform>();
+            if (rectTransform != null)
+            {
+                rectTransform.anchoredPosition = anchoredPosition;
+            }
+        }
+
+        protected void Bind<T>(Type type) where T : class {
             string[] names = Enum.GetNames(type);
-            UnityEngine.Object[] objects = new UnityEngine.Object[names.Length];
+            object[] objects = new object[names.Length];
             _objects.Add(typeof(T), objects);
 
             for (int i = 0; i < names.Length; i++) {
                 if (typeof(T) == typeof(GameObject))
                     objects[i] = Util.FindChild(gameObject, names[i], true);
                 else
-                    objects[i] = Util.FindChild<T>(gameObject, names[i], true);
+                    objects[i] = Util.FindChild<Component>(gameObject, names[i], true)?.GetComponent<T>();
 
                 if (objects[i] == null)
                     Debug.Log($"Failed to bind({names[i]})");
             }
         }
 
-        protected T Get<T>(int idx) where T : UnityEngine.Object {
-            UnityEngine.Object[] objects = null;
+        protected T Get<T>(int idx) where T : class {
+            object[] objects = null;
             if (_objects.TryGetValue(typeof(T), out objects) == false)
                 return null;
 
             return objects[idx] as T;
-        }
-
-        public void setAnchoredPosition(Vector2 anchoredPosition) {
-            RectTransform rectTransform = gameObject.GetComponent<RectTransform>();
-            if (rectTransform != null) {
-                rectTransform.anchoredPosition = anchoredPosition;
-            }
         }
 
         public void BindEvent(
