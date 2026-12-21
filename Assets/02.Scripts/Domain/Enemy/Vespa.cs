@@ -1,4 +1,6 @@
 using System.Collections;
+using DG.Tweening;
+using Domain.Combat;
 using UnityEngine;
 
 namespace Domain.Enemy
@@ -19,7 +21,9 @@ namespace Domain.Enemy
         [Tooltip("Solid obstacle layers only; exclude Player, Enemy and Item.")]
         [SerializeField] private LayerMask obstacleLayers;
         private Vector2 wanderCenter;
-        private Vector2 destination;
+        private Tween wanderTween;
+        private Tween chaseTween;
+        private const float ChaseStepDuration = 0.1f;
         private float chooseAt;
         private bool resumeWithIdle;
 
@@ -34,6 +38,8 @@ namespace Domain.Enemy
         // Call after placement when reusing a pooled monster.
         public void ResetBehaviour()
         {
+            StopWandering();
+            StopChasing();
             wanderCenter = transform.position;
             targetAcquired = false;
             resumeWithIdle = false;
@@ -48,6 +54,8 @@ namespace Domain.Enemy
 
         private void BeginIdle()
         {
+            StopWandering();
+            StopChasing();
             SetMoving(false);
             chooseAt = Time.time + Duration(idleDuration);
         }
@@ -58,9 +66,11 @@ namespace Domain.Enemy
             // Pursuit and attacks take priority over random wandering.
             if (UpdateTargetAcquisition())
             {
+                StopWandering();
                 resumeWithIdle = true;
                 if (SelectPattern(requireReady: false) >= 0)
                 {
+                    StopChasing();
                     SetMoving(false);
                     Attack();
                 }
@@ -83,43 +93,116 @@ namespace Domain.Enemy
             float choice = Random.value * (idle + walk);
             if (walk > 0f && choice >= idle)
             {
-                destination = wanderCenter + Random.insideUnitCircle * wanderRadius;
-                SetMoving(true);
-                chooseAt = Time.time + Duration(walkDuration);
+                BeginWandering(wanderCenter + Random.insideUnitCircle * wanderRadius);
             }
             else BeginIdle();
         }
 
         private void FixedUpdate()
         {
-            if (!CanAct) return;
-            if (State == EnemyState.Chasing)
+            if (!CanAct || State != EnemyState.Chasing) return;
+            if (!UpdateTargetAcquisition() || SelectPattern(requireReady: false) >= 0)
             {
-                if (!UpdateTargetAcquisition() || SelectPattern(requireReady: false) >= 0)
-                {
-                    SetMoving(false);
-                    resumeWithIdle = true;
-                    return;
-                }
-                MoveTowards(GetApproachDestination(), MoveSpeed);
+                StopChasing();
+                SetMoving(false);
+                resumeWithIdle = true;
                 return;
             }
-            if (State != EnemyState.Moving) return;
-            // Update will choose pursuit on the next frame; don't wander away meanwhile.
-            if (UpdateTargetAcquisition()) { SetMoving(false); return; }
+            if (chaseTween == null) BeginChaseStep();
+        }
+
+        private void BeginChaseStep()
+        {
+            float speed = MoveSpeed;
+            if (speed <= 0f) return;
+
             Vector2 position = transform.position;
-            if (Vector2.Distance(position, destination) <= arrivalDistance)
+            Vector2 endpoint = Vector2.MoveTowards(position, GetApproachDestination(), speed * ChaseStepDuration);
+            float distance = Vector2.Distance(position, endpoint);
+            if (distance <= 0f) return;
+
+            Vector2 next = position;
+            chaseTween = DOTween.To(() => next, value => next = value, endpoint, distance / speed)
+                .SetEase(Ease.Linear)
+                .SetUpdate(UpdateType.Fixed)
+                .OnUpdate(() =>
+                {
+                    // DOTween can update before this component's FixedUpdate.
+                    if (!CanAct || State != EnemyState.Chasing || !UpdateTargetAcquisition() ||
+                        SelectPattern(requireReady: false) >= 0 || !TryMoveTo(next))
+                    {
+                        StopChasing();
+                    }
+                })
+                .OnComplete(() => chaseTween = null);
+        }
+
+        private void StopChasing()
+        {
+            Tween tween = chaseTween;
+            chaseTween = null;
+            tween?.Kill();
+        }
+
+        private void BeginWandering(Vector2 goal)
+        {
+            StopWandering();
+            Vector2 position = transform.position;
+            float travelDistance = Vector2.Distance(position, goal) - arrivalDistance;
+            if (travelDistance <= 0f)
             {
                 BeginIdle();
                 return;
             }
-            if (!MoveTowards(destination, MoveSpeed)) BeginIdle();
+
+            Vector2 next = position;
+            Vector2 endpoint = Vector2.MoveTowards(position, goal, travelDistance);
+            SetMoving(true);
+            chooseAt = Time.time + Duration(walkDuration);
+            wanderTween = DOTween.To(() => next, value => next = value, endpoint, travelDistance / MoveSpeed)
+                .SetEase(Ease.Linear)
+                .SetUpdate(UpdateType.Fixed)
+                .OnUpdate(() =>
+                {
+                    if (State != EnemyState.Moving || !CanAct || UpdateTargetAcquisition())
+                    {
+                        StopWandering();
+                        SetMoving(false);
+                    }
+                    else if (!TryMoveTo(next)) BeginIdle();
+                })
+                .OnComplete(() =>
+                {
+                    if (wanderTween == null) return;
+                    wanderTween = null;
+                    BeginIdle();
+                });
         }
 
-        private bool MoveTowards(Vector2 goal, float speed)
+        private void StopWandering()
+        {
+            Tween tween = wanderTween;
+            wanderTween = null;
+            tween?.Kill();
+        }
+
+        protected override void OnDisable()
+        {
+            StopWandering();
+            StopChasing();
+            base.OnDisable();
+        }
+
+        public override void TakeDamage(DamageInfo damageInfo)
+        {
+            StopWandering();
+            StopChasing();
+            base.TakeDamage(damageInfo);
+        }
+
+        private bool TryMoveTo(Vector2 next)
         {
             Vector2 position = transform.position;
-            Vector2 next = Vector2.MoveTowards(position, goal, Mathf.Max(0f, speed) * Time.fixedDeltaTime);
             var filter = new ContactFilter2D { useTriggers = false };
             filter.SetLayerMask(obstacleLayers);
             Vector2 delta = next - position;
@@ -172,6 +255,7 @@ namespace Domain.Enemy
 
         public void SetTarget(Transform value)
         {
+            StopChasing();
             target = value;
             targetAcquired = false;
         }
