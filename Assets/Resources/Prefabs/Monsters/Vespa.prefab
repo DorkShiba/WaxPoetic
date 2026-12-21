@@ -295,7 +295,7 @@ MonoBehaviour:
   enemyData: {fileID: 11400000, guid: e5e2931aa8abc82438b85f0596958bef, type: 2}
   currentHealth: 0
   spriteRenderer: {fileID: 6674130079970650909}
-  target: {fileID: 0}
+  attackHitboxes: {fileID: 3429113886603949547}
   attacks:
   - name: Attack
     priority: 0

@@ -7,7 +7,9 @@ namespace Domain.Enemy
 {
     public class Vespa : EnemyBase
     {
-        [SerializeField] private Transform target;
+        private Transform target;
+        [SerializeField] private SpriteRenderer spriteRenderer;
+        [SerializeField] private Transform attackHitboxes;
         [SerializeField] private EnemyAttackSettings[] attacks = { new EnemyAttackSettings() };
         private float[] readyAt;
         private bool targetAcquired;
@@ -128,7 +130,7 @@ namespace Domain.Enemy
                 .OnUpdate(() =>
                 {
                     // DOTween can update before this component's FixedUpdate.
-                    if (!CanAct || State != EnemyState.Chasing || !UpdateTargetAcquisition() ||
+                    if (!CanAct || State != EnemyState.Chasing || !UpdateTargetAcquisition() || chaseTween == null ||
                         SelectPattern(requireReady: false) >= 0 || !TryMoveTo(next))
                     {
                         StopChasing();
@@ -212,12 +214,36 @@ namespace Domain.Enemy
                 return false;
             }
             transform.position = new Vector3(next.x, next.y, transform.position.z);
+            FaceHorizontal(delta.x);
             return true;
         }
         private readonly RaycastHit2D[] obstacleHits = new RaycastHit2D[1];
 
+        private void FaceHorizontal(float horizontal)
+        {
+            if (horizontal == 0f) return;
+
+            bool faceRight = horizontal > 0f;
+            if (spriteRenderer != null) spriteRenderer.flipX = faceRight;
+            if (attackHitboxes != null)
+            {
+                Vector3 scale = attackHitboxes.localScale;
+                float width = Mathf.Abs(scale.x);
+                scale.x = faceRight ? -width : width;
+                attackHitboxes.localScale = scale;
+            }
+        }
+
         private bool UpdateTargetAcquisition()
         {
+            Transform playerTarget = PlayerTarget;
+            if (target != playerTarget)
+            {
+                StopChasing();
+                target = playerTarget;
+                targetAcquired = false;
+            }
+
             if (target == null || !target.gameObject.activeInHierarchy)
                 return targetAcquired = false;
             float distance = Vector2.Distance(transform.position, target.position);
@@ -250,14 +276,8 @@ namespace Domain.Enemy
         protected override void Awake()
         {
             base.Awake();
+            if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
             readyAt = new float[attacks.Length];
-        }
-
-        public void SetTarget(Transform value)
-        {
-            StopChasing();
-            target = value;
-            targetAcquired = false;
         }
 
         private int SelectPattern(bool requireReady = true)
@@ -281,7 +301,10 @@ namespace Domain.Enemy
             if (selected < 0) return;
             var chosen = attacks[selected];
             if (TryStartAttack(chosen, ExecutePattern(selected, chosen)))
+            {
+                FaceHorizontal(target.position.x - transform.position.x);
                 readyAt[selected] = Time.time + Mathf.Max(0f, chosen.cooldown);
+            }
         }
         // Add pattern-specific routines here when movement/projectile rules are defined.
         protected virtual IEnumerator ExecutePattern(int index, EnemyAttackSettings pattern)

@@ -7485,11 +7485,6 @@ TilemapCollider2D:
   m_MaximumTileChangeCount: 1000
   m_ExtrusionFactor: 0
   m_UseDelaunayMesh: 0
---- !u!4 &2044250841 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4391078907878366155, guid: e7d122159585d6647836121ac698ed5b, type: 3}
-  m_PrefabInstance: {fileID: 1549055917}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2095005366
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8101,13 +8096,25 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2666503726447552545, guid: 6761a210e8ce35448af1533f6ae1b21d, type: 3}
-      propertyPath: target
-      value: 
-      objectReference: {fileID: 2044250841}
-    - target: {fileID: 2666503726447552545, guid: 6761a210e8ce35448af1533f6ae1b21d, type: 3}
       propertyPath: animator
       value: 
       objectReference: {fileID: 2100936715}
+    - target: {fileID: 3559667036143357051, guid: 6761a210e8ce35448af1533f6ae1b21d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.568341
+      objectReference: {fileID: 0}
+    - target: {fileID: 3559667036143357051, guid: 6761a210e8ce35448af1533f6ae1b21d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.2753174
+      objectReference: {fileID: 0}
+    - target: {fileID: 3559667036143357051, guid: 6761a210e8ce35448af1533f6ae1b21d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.6416
+      objectReference: {fileID: 0}
+    - target: {fileID: 3559667036143357051, guid: 6761a210e8ce35448af1533f6ae1b21d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.4137
+      objectReference: {fileID: 0}
     - target: {fileID: 8234512814235941072, guid: 6761a210e8ce35448af1533f6ae1b21d, type: 3}
       propertyPath: m_Name
       value: Vespa

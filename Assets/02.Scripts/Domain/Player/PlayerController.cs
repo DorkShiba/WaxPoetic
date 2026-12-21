@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using Interfaces;
 using Domain.Combat;
@@ -20,6 +21,7 @@ namespace Domain.Player
 
         private const float interactRadius = 3f;      // 상호작용 감지 범위
         private const float lootRadius = 1.5f;        // 루팅 감지 범위
+        private const float MoveAccelerationDuration = 0.08f;
 
         [SerializeField] private LayerMask npcLayer;  // inspector에서 NPC로 지정
         [SerializeField] private LayerMask itemLayer; // inspector에서 item으로 지정
@@ -33,6 +35,8 @@ namespace Domain.Player
         private static readonly int HitState = Animator.StringToHash("Base Layer.Player_HIT");
         public bool IsHitReacting { get; private set; }
         private Rigidbody2D _rb;
+        private Tween _moveAccelerationTween;
+        private float _moveSpeedMultiplier;
         private IInteractable _currentInteractableTarget;
 
         #region Events
@@ -85,6 +89,11 @@ namespace Domain.Player
             currentStamina = maxStamina;
         }
 
+        private void OnEnable()
+        {
+            Managers.ActivePlayer = this;
+        }
+
         void Start()
         {
             if (Managers.Input != null)
@@ -113,6 +122,7 @@ namespace Domain.Player
             if (_dashController != null && _dashController.IsDashing) return;
 
             moveDirection = Managers.Input.MoveDirection;
+            if (moveDirection == Vector2.zero) StopMoveAcceleration();
             animator.SetBool("isMove", moveDirection != Vector2.zero); // 이동 여부에 따라 애니메이션 전환
             flip();
 
@@ -127,14 +137,31 @@ namespace Domain.Player
 
         void FixedUpdate()
         {
-            if (IsHitReacting) return;
-            if (_dashController != null && _dashController.IsDashing) return;
-            // Block movement input while being knocked back.
-            if (hitReaction != null && hitReaction.IsKnockedBack) return;
+            if (IsHitReacting || (_dashController != null && _dashController.IsDashing) ||
+                (hitReaction != null && hitReaction.IsKnockedBack))
+            {
+                StopMoveAcceleration();
+                return;
+            }
 
-            // 물리 연산을 통한 이동 (떨림 현상 방지)
+            if (moveDirection != Vector2.zero && _moveAccelerationTween == null && _moveSpeedMultiplier < 1f)
+            {
+                _moveAccelerationTween = DOTween.To(() => _moveSpeedMultiplier, value => _moveSpeedMultiplier = value,
+                        1f, MoveAccelerationDuration)
+                    .SetEase(Ease.OutQuad)
+                    .SetUpdate(UpdateType.Fixed)
+                    .OnComplete(() => _moveAccelerationTween = null);
+            }
+
             float speed = playerData != null ? playerData.Spd : 5f;
-            _rb.MovePosition(_rb.position + moveDirection * Time.fixedDeltaTime * speed);
+            _rb.MovePosition(_rb.position + moveDirection * (speed * _moveSpeedMultiplier * Time.fixedDeltaTime));
+        }
+
+        private void StopMoveAcceleration()
+        {
+            _moveAccelerationTween?.Kill();
+            _moveAccelerationTween = null;
+            _moveSpeedMultiplier = 0f;
         }
 
         void flip()
@@ -229,6 +256,7 @@ namespace Domain.Player
             if (_hitRoutine != null) StopCoroutine(_hitRoutine);
             IsHitReacting = true;
             moveDirection = Vector2.zero;
+            StopMoveAcceleration();
             _attackController?.CancelAttack();
             animator.SetInteger("AnimState", 0);
             animator.SetBool("isMove", false);
@@ -258,6 +286,8 @@ namespace Domain.Player
 
         private void OnDisable()
         {
+            StopMoveAcceleration();
+            if (Managers.ActivePlayer == this) Managers.ActivePlayer = null;
             ClearPendingHitReaction();
             if (_hitRoutine != null) StopCoroutine(_hitRoutine);
             _hitRoutine = null;

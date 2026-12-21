@@ -23,7 +23,7 @@ MonoBehaviour:
       critDamage: 150
       hpRegen: 5
       attackSpeed: 1
-      speed: 5
+      speed: 7
     exp: 100
     maxStamina: 100
     staminaRegen: 3
@@ -52,7 +52,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   species: 0
-  currPosition: {x: 16.876911, y: -0.1558423}
+  currPosition: {x: -0.29957312, y: 0.62828684}
   currLocation: 0
   skillDamageMultipliers:
   - 1

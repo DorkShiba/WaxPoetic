@@ -58,6 +58,8 @@ namespace Systems
 
         #endregion
 
+        internal static PlayerController ActivePlayer { get; set; }
+
         public static PlayerController Player {
             get
             {

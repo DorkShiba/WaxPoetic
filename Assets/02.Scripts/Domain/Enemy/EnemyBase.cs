@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using Interfaces;
 using Domain.Combat;
@@ -18,8 +19,21 @@ namespace Domain.Enemy
         [SerializeField] protected float currentHealth;
         [SerializeField] protected HitReactionController hitReaction;
 
+        /// <summary>
+        /// Reports the incoming damage and the remaining health after subtraction, before death handling.
+        /// </summary>
+        public event Action<DamageInfo, float> DamageTaken;
+
         protected EnemyData Data => enemyData;
         protected float MaxHealth => Data != null ? Data.MaxHP : 1000f;
+        protected Transform PlayerTarget
+        {
+            get
+            {
+                var player = Systems.Managers.ActivePlayer;
+                return player != null ? player.transform : null;
+            }
+        }
 
         protected virtual void Awake()
         {
@@ -39,6 +53,7 @@ namespace Domain.Enemy
             bool interrupt = State != EnemyState.Attacking || currentAttack == null || currentAttack.interruptible;
             if (interrupt) EnterHitState();
             currentHealth -= damageInfo.damage;
+            DamageTaken?.Invoke(damageInfo, currentHealth);
             Debug.Log($"[{GetType().Name}] Took {damageInfo.damage} dmg at point {damageInfo.hitPoint} from {damageInfo.attacker?.name}. HP remaining: {currentHealth}/{MaxHealth}");
 
             // Suppress knockback if the enemy is mid-attack and knockback is disabled for that pattern.
