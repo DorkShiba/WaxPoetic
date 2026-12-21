@@ -1,45 +1,31 @@
-using UnityEngine;
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
 using UnityEngine.UI;
-using System;
+using TMPro;
+using UnityEngine;
 
 namespace UI
 {
-    public class GaugeUI: BaseUI
+    public class GaugeUI : BaseUI
     {
+        [SerializeField] private TMP_Text _valueText;
         [SerializeField] private Slider slider;
-        
-        public void Configure(
-            float minValue = 0f, float maxValue = 100f,
-            bool interactable = false, Navigation navigation = default, bool wholeNumbers = false)
-        {
-            if (slider == null)
-            {
-                Debug.LogError("[GaugeUI] Slider reference is missing.", this);
-                return;
-            }
-
-            slider.minValue = minValue;
-            slider.maxValue = maxValue;
-            slider.interactable = interactable;
-            slider.navigation = navigation;
-            slider.wholeNumbers = wholeNumbers;
-        }
 
         public override void Init()
         {
-            
+            slider = gameObject.GetComponent<Slider>();
+            _valueText = gameObject.GetComponentInChildren<TMP_Text>();
         }
 
-        public void SetGauge(float value, float maxValue)
+        public void SetValue(float current, float max)
         {
-            if (slider == null)
-            {
-                Debug.LogError("[GaugeUI] Slider reference is missing.", this);
-                return;
-            }
+            slider.value = current / max;
+        }
 
-            slider.maxValue = maxValue;
-            slider.value = Mathf.Clamp(value, slider.minValue, slider.maxValue);
+        public void SetText(string text)
+        {
+            _valueText.text = text;
         }
     }
 }
