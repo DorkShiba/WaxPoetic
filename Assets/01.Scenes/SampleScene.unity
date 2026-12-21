@@ -4667,7 +4667,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88f17eda244968e49a9ca53f5b594e1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Domain.Enemy.Vespa
-  maxHealth: 1000
+  enemyData: {fileID: 11400000, guid: e5e2931aa8abc82438b85f0596958bef, type: 2}
   currentHealth: 0
   spriteRenderer: {fileID: 1499617839}
 --- !u!60 &1499617841

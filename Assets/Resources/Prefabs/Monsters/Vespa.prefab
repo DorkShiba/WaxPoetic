@@ -292,7 +292,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Domain.Enemy.Vespa
   animator: {fileID: 0}
-  maxHealth: 1000
+  enemyData: {fileID: 11400000, guid: e5e2931aa8abc82438b85f0596958bef, type: 2}
   currentHealth: 0
   spriteRenderer: {fileID: 6674130079970650909}
   target: {fileID: 0}
@@ -307,15 +307,11 @@ MonoBehaviour:
     animatorState: Base Layer.ATTACK
     hitbox: {fileID: 3769842465058217869}
     damage: 20
-  detectionRadius: 3
-  disengageRadius: 5
-  chaseSpeed: 2
   idleDuration: {x: 1, y: 3}
   walkDuration: {x: 1, y: 3}
   idleWeight: 1
   walkWeight: 5
   wanderRadius: 3
-  moveSpeed: 1
   arrivalDistance: 0.1
   obstacleLayers:
     serializedVersion: 2

@@ -31,6 +31,14 @@ namespace GameData
         #endregion
     }
 
+    [Serializable]
+    public struct EnemyStat
+    {
+        [SerializeField] internal EntityStat commonStat;
+        [SerializeField, Min(0f)] internal float detectionRadius;
+        [SerializeField, Min(0f)] internal float disengageRadius;
+    }
+
     public abstract class EntityData : ScriptableObject
     {
         #region Fields
