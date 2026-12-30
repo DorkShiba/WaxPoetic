@@ -16,7 +16,7 @@ MonoBehaviour:
   enemyStat:
     commonStat:
       level: 0
-      maxHP: 1000
+      maxHP: 100
       attackPower: 0
       defensePower: 0
       critRate: 0
@@ -26,3 +26,4 @@ MonoBehaviour:
       speed: 1
     detectionRadius: 3
     disengageRadius: 5
+  expReward: 200

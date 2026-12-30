@@ -17,6 +17,8 @@ namespace Domain.Enemy
         public bool allowKnockback = true;
         public string animatorState = "Base Layer.ATTACK";
         public HitboxController hitbox;
+        [Tooltip("Approach until the target body center is inside the facing-adjusted melee box.")]
+        public bool aimWithHitbox;
         [Min(0f)] public float damage;
     }
 }

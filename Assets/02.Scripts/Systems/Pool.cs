@@ -9,6 +9,7 @@ namespace Systems
     public class Pool
     {
         private ObjectPool<GameObject> pool;
+        private readonly System.Collections.Generic.HashSet<GameObject> overflow = new();
         private const int maxSize = 100;
         private int initSize;
 
@@ -60,7 +61,7 @@ namespace Systems
             if (pool.CountActive >= maxSize) // maxSize를 넘는다면 임시 객체 생성 및 반환
             {
                 ret = CreateObject();
-                ret.tag = "PoolOverObj";
+                overflow.Add(ret);
             }
             else 
             {
@@ -72,7 +73,7 @@ namespace Systems
 
         public void Release(GameObject obj)
         {
-            if (obj.CompareTag("PoolOverObj"))
+            if (overflow.Remove(obj))
             {
                 Managers.Resource.Destroy(obj);
             }

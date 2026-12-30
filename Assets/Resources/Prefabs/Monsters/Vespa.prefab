@@ -239,17 +239,28 @@ PrefabInstance:
       insertIndex: 2
       addedObject: {fileID: -1545212712809928687}
     - targetCorrespondingSourceObject: {fileID: 3439937491554916700, guid: c2d63349725dd8b4b87b1191f681b398, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2666503726447552545}
+      insertIndex: 6
+      addedObject: {fileID: 5023914796103532417}
     - targetCorrespondingSourceObject: {fileID: 3439937491554916700, guid: c2d63349725dd8b4b87b1191f681b398, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7699688522553292532}
+      addedObject: {fileID: 2666503726447552545}
   m_SourcePrefab: {fileID: 100100000, guid: c2d63349725dd8b4b87b1191f681b398, type: 3}
 --- !u!4 &3429113886603949547 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8245362781677786215, guid: c2d63349725dd8b4b87b1191f681b398, type: 3}
   m_PrefabInstance: {fileID: 6772218855097016716}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4024349259753261382 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -1575523752703055670, guid: c2d63349725dd8b4b87b1191f681b398, type: 3}
+  m_PrefabInstance: {fileID: 6772218855097016716}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8234512814235941072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ecc8413af4278144aadebe551e61169, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WaxPoetic::Domain.Combat.HitReactionController
 --- !u!212 &6674130079970650909 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 100351157744224913, guid: c2d63349725dd8b4b87b1191f681b398, type: 3}
@@ -282,6 +293,30 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5023914796103532417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8234512814235941072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11d0a6f2b1e14a038a3e978c6d8c37d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Domain.Enemy.EnemyAttackController
+  attacks:
+  - name: Sting Attack
+    priority: 0
+    minRange: 0
+    maxRange: 2
+    cooldown: 1
+    interruptible: 1
+    allowKnockback: 1
+    animatorState: Base Layer.ATTACK
+    hitbox: {fileID: 4401037873857512395}
+    aimWithHitbox: 1
+    damage: 20
 --- !u!114 &2666503726447552545
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -295,47 +330,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Domain.Enemy.Vespa
   animator: {fileID: 0}
-  enemyData: {fileID: 11400000, guid: e5e2931aa8abc82438b85f0596958bef, type: 2}
-  currentHealth: 0
-  hitReaction: {fileID: 0}
   spriteRenderer: {fileID: 6674130079970650909}
   attackHitboxes: {fileID: 3429113886603949547}
-  attacks:
-  - name: Attack
-    priority: 0
-    minRange: 0
-    maxRange: 2
-    cooldown: 1
-    interruptible: 1
-    allowKnockback: 1
-    animatorState: Base Layer.ATTACK
-    hitbox: {fileID: 0}
-    damage: 20
-  idleDuration: {x: 1, y: 3}
-  walkDuration: {x: 1, y: 3}
+  enemyData: {fileID: 11400000, guid: e5e2931aa8abc82438b85f0596958bef, type: 2}
+  currentHealth: 0
+  hitReaction: {fileID: 4024349259753261382}
   idleWeight: 1
   walkWeight: 5
   wanderRadius: 3
-  arrivalDistance: 0.1
-  obstacleLayers:
-    serializedVersion: 2
-    m_Bits: 8
---- !u!114 &7699688522553292532
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8234512814235941072}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ecc8413af4278144aadebe551e61169, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: WaxPoetic::Domain.Combat.HitReactionController
-  spriteRenderer: {fileID: 0}
-  flashDuration: 0.15
-  flashColor: {r: 1, g: 0, b: 0, a: 1}
-  iFrameDuration: 0
-  blinkDuringIFrames: 0
-  blinkInterval: 0.1
-  fadeDuration: 0.5

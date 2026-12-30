@@ -18,6 +18,9 @@ namespace Domain.Combat
         private float damage;
         private bool active;
 
+        // The collider is disabled between hit windows, so its bounds are empty.
+        internal Collider2D Shape => hitbox != null ? hitbox : GetComponent<Collider2D>();
+
         private void Awake()
         {
             if (hitbox == null) hitbox = GetComponent<Collider2D>();

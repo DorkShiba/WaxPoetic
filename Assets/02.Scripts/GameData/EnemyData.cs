@@ -6,7 +6,9 @@ namespace GameData
     public class EnemyData : EntityData
     {
         [SerializeField] private EnemyStat enemyStat;
+        [SerializeField, Min(0)] private int expReward;
 
+        public int ExpReward => expReward;
         public EnemyStat EnemyStat => enemyStat;
         public int Level => enemyStat.commonStat.level;
         public float MaxHP => enemyStat.commonStat.maxHP;

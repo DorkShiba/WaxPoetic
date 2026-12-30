@@ -44,6 +44,9 @@ GameObject:
   - component: {fileID: -402645718201085813}
   - component: {fileID: 6657678913876851307}
   - component: {fileID: 3781311638442616356}
+  - component: {fileID: -5058915216296402125}
+  - component: {fileID: 6183942579123467235}
+  - component: {fileID: -1575523752703055670}
   m_Layer: 0
   m_Name: Monster
   m_TagString: Untagged
@@ -207,6 +210,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16e6d4d19957abe4c90bb8fc82c1ea66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Systems.Poolable
+--- !u!114 &-5058915216296402125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3439937491554916700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11d0a6f2b1e14a038a3e978c6d8c37d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WaxPoetic::Domain.Enemy.EnemyAttackController
+  attacks:
+  - name: Attack
+    priority: 0
+    minRange: 0
+    maxRange: 10
+    cooldown: 1
+    interruptible: 1
+    allowKnockback: 1
+    animatorState: Base Layer.ATTACK
+    hitbox: {fileID: 0}
+    damage: 0
+--- !u!114 &-1575523752703055670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3439937491554916700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ecc8413af4278144aadebe551e61169, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WaxPoetic::Domain.Combat.HitReactionController
+  spriteRenderer: {fileID: 0}
+  flashDuration: 0.15
+  flashColor: {r: 1, g: 0, b: 0, a: 1}
+  iFrameDuration: 0
+  fadeDuration: 0.5
 --- !u!1 &8991744270589459791
 GameObject:
   m_ObjectHideFlags: 0
@@ -238,3 +281,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 9137183200583989895}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6183942579123467235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3439937491554916700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a8f7b8ff884a23a8a0f01624b3f888, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: WaxPoetic::Domain.Enemy.EnemyMovementController
+  idleDuration: {x: 1, y: 3}
+  walkDuration: {x: 1, y: 3}
+  arrivalDistance: 0.1
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  obstacleRadius: 0.15

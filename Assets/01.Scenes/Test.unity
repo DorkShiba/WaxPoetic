@@ -302,6 +302,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 301a947771b053947843dde4d4784541, type: 3}
+--- !u!114 &599790461 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1950388956478827246, guid: e7d122159585d6647836121ac698ed5b, type: 3}
+  m_PrefabInstance: {fileID: 1549055917}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ecc8413af4278144aadebe551e61169, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Domain.Combat.HitReactionController
 --- !u!1 &689049655
 GameObject:
   m_ObjectHideFlags: 0
@@ -3566,6 +3577,17 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!114 &1459764722 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4401037873857512395, guid: 6761a210e8ce35448af1533f6ae1b21d, type: 3}
+  m_PrefabInstance: {fileID: 7047635293834712373}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37c5c77ec93e6ea42abed599514c3324, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WaxPoetic::Domain.Combat.HitboxController
 --- !u!1001 &1549055917
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3682,6 +3704,10 @@ PrefabInstance:
       propertyPath: m_SpriteTilingProperty.oldSize.y
       value: 2.6666667
       objectReference: {fileID: 0}
+    - target: {fileID: 7593570489763364977, guid: e7d122159585d6647836121ac698ed5b, type: 3}
+      propertyPath: hitReaction
+      value: 
+      objectReference: {fileID: 599790461}
     - target: {fileID: 7713497025349217651, guid: e7d122159585d6647836121ac698ed5b, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -8099,6 +8125,10 @@ PrefabInstance:
       propertyPath: animator
       value: 
       objectReference: {fileID: 2100936715}
+    - target: {fileID: 2666503726447552545, guid: 6761a210e8ce35448af1533f6ae1b21d, type: 3}
+      propertyPath: hitReaction
+      value: 
+      objectReference: {fileID: 7047635293834712374}
     - target: {fileID: 3559667036143357051, guid: 6761a210e8ce35448af1533f6ae1b21d, type: 3}
       propertyPath: m_LocalScale.x
       value: 2.568341
@@ -8115,15 +8145,35 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 0.4137
       objectReference: {fileID: 0}
+    - target: {fileID: 5023914796103532417, guid: 6761a210e8ce35448af1533f6ae1b21d, type: 3}
+      propertyPath: attacks.Array.data[0].name
+      value: Sting Attack
+      objectReference: {fileID: 0}
+    - target: {fileID: 5023914796103532417, guid: 6761a210e8ce35448af1533f6ae1b21d, type: 3}
+      propertyPath: attacks.Array.data[0].hitbox
+      value: 
+      objectReference: {fileID: 1459764722}
     - target: {fileID: 8234512814235941072, guid: 6761a210e8ce35448af1533f6ae1b21d, type: 3}
       propertyPath: m_Name
       value: Vespa
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 7699688522553292532, guid: 6761a210e8ce35448af1533f6ae1b21d, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6761a210e8ce35448af1533f6ae1b21d, type: 3}
+--- !u!114 &7047635293834712374 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4024349259753261382, guid: 6761a210e8ce35448af1533f6ae1b21d, type: 3}
+  m_PrefabInstance: {fileID: 7047635293834712373}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ecc8413af4278144aadebe551e61169, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: WaxPoetic::Domain.Combat.HitReactionController
 --- !u!1001 &7163749162280709982
 PrefabInstance:
   m_ObjectHideFlags: 0

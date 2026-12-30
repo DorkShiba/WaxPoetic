@@ -6,6 +6,7 @@ using UnityEngine;
 using Interfaces;
 using Domain.Combat;
 using GameData;
+using Newtonsoft.Json.Linq;
 using Systems;
 
 namespace Domain.Player
@@ -29,7 +30,7 @@ namespace Domain.Player
         [SerializeField] private HitReactionController hitReaction;
 
         private DashController _dashController;
-        private AttackController _attackController;
+        private PlayerAttackController _attackController;
         private Coroutine _hitRoutine;
         private bool _hasPendingHitReaction;
         private static readonly int HitState = Animator.StringToHash("Base Layer.Player_HIT");
@@ -56,6 +57,7 @@ namespace Domain.Player
         /// Fired when the player's stamina changes. Passes (currentStamina, maxStamina).
         /// </summary>
         public event Action<float, float> OnStaminaChanged;
+        public event Action<float, float> OnExpChanged;
 
         /// <summary>
         /// Fired when the player's health reaches 0.
@@ -64,9 +66,68 @@ namespace Domain.Player
         #endregion
 
         public float CurrentHealth => currentHealth;
+        public bool IsDead => currentHealth <= 0f;
         public float MaxHealth => maxHealth;
         public float CurrentStamina => currentStamina;
         public float MaxStamina => maxStamina;
+        private int[] requiredExp;
+        public int CurrentLevel { get; private set; }
+        public float CurrentExp { get; private set; }
+        public float RequiredExp => requiredExp == null ? -1 :
+            CurrentLevel + 1 < requiredExp.Length ? requiredExp[CurrentLevel + 1] : 0;
+
+        private void InitExperience()
+        {
+            CurrentLevel = playerData != null ? Mathf.Max(1, playerData.Level) : 1;
+            var source = Resources.Load<TextAsset>("Data/PlayerExpJson");
+            if (source == null)
+            {
+                Debug.LogError("PlayerExpJson 파일을 찾을 수 없습니다.", this);
+                return;
+            }
+
+            try
+            {
+                var rows = JObject.Parse(source.text)["PlayerEXP"] as JArray;
+                if (rows == null || rows.Count <= CurrentLevel)
+                    throw new FormatException("현재 레벨의 데이터가 없습니다.");
+
+                var table = new int[rows.Count];
+                int total = 0;
+                for (int i = 0; i < rows.Count; i++)
+                {
+                    var row = rows[i];
+                    int cost = (int?)row["required:int"] ?? -1;
+                    total += cost;
+                    if ((int?)row["level:int"] != i || (i < 2 ? cost != 0 : cost <= 0)
+                        || (int?)row["accumulated:int"] != total)
+                        throw new FormatException($"PlayerEXP {i}레벨 데이터를 확인하세요.");
+                    table[i] = cost;
+                }
+                requiredExp = table;
+            }
+            catch (Exception error)
+            {
+                Debug.LogError($"PlayerEXP 로드 실패: {error.Message}", this);
+                return;
+            }
+
+            if (playerData != null) AddExp(playerData.PlayerStat.exp);
+        }
+
+        public void AddExp(float amount)
+        {
+            if (amount <= 0 || RequiredExp <= 0) return;
+            CurrentExp += amount;
+            // required는 해당 레벨에 도달하는 데 필요한 경험치다.
+            while (RequiredExp > 0 && CurrentExp >= RequiredExp)
+            {
+                CurrentExp -= RequiredExp;
+                CurrentLevel++;
+            }
+            if (RequiredExp == 0) CurrentExp = 0;
+            OnExpChanged?.Invoke(CurrentExp, RequiredExp);
+        }
         // Hook this up to your damage system later —
         // when true, incoming attacks should be ignored
         public bool IsInvincible => (_dashController != null && _dashController.IsDashing)
@@ -75,7 +136,7 @@ namespace Domain.Player
         void Awake()
         {
             _dashController = GetComponent<DashController>();
-            _attackController = GetComponent<AttackController>();
+            _attackController = GetComponent<PlayerAttackController>();
             if (animator == null) animator = GetComponent<Animator>();
             _rb = GetComponent<Rigidbody2D>();
             if (hitReaction == null) hitReaction = GetComponent<HitReactionController>();
@@ -87,11 +148,12 @@ namespace Domain.Player
             }
             currentHealth = maxHealth;
             currentStamina = maxStamina;
+            InitExperience();
         }
 
         private void OnEnable()
         {
-            Managers.ActivePlayer = this;
+            if (!IsDead) Managers.ActivePlayer = this;
         }
 
         void Start()
@@ -117,7 +179,7 @@ namespace Domain.Player
         // Update is called once per frame
         void Update()
         {
-            if (IsHitReacting) return;
+            if (IsDead || IsHitReacting) return;
             // Block movement input while dashing (DashController handles position during dash)
             if (_dashController != null && _dashController.IsDashing) return;
 
@@ -137,7 +199,7 @@ namespace Domain.Player
 
         void FixedUpdate()
         {
-            if (IsHitReacting || (_dashController != null && _dashController.IsDashing) ||
+            if (IsDead || IsHitReacting || (_dashController != null && _dashController.IsDashing) ||
                 (hitReaction != null && hitReaction.IsKnockedBack))
             {
                 StopMoveAcceleration();
@@ -218,6 +280,12 @@ namespace Domain.Player
             OnHealthChanged?.Invoke(currentHealth, maxHealth);
             Debug.Log($"[PlayerController] Took {damageInfo.damage} damage from {damageInfo.attacker?.name}. HP: {currentHealth}/{maxHealth}");
 
+            if (IsDead)
+            {
+                Die();
+                return;
+            }
+
             bool isAttacking = _attackController != null && _attackController.IsAttacking;
             if (isAttacking)
             {
@@ -228,15 +296,9 @@ namespace Domain.Player
             hitReaction?.OnHit(damageInfo);
 
             if (isAttacking)
-                _hasPendingHitReaction = currentHealth > 0f;
+                _hasPendingHitReaction = true;
             else
                 PlayHitReaction();
-
-            if (currentHealth <= 0)
-            {
-                _attackController?.CancelAttack();
-                Die();
-            }
         }
 
         internal void PlayPendingHitReaction()
@@ -297,8 +359,22 @@ namespace Domain.Player
 
         private void Die()
         {
-            Debug.Log("[PlayerController] Player died!");
-            hitReaction?.OnDie();
+            _attackController?.CancelAttack();
+            if (_hitRoutine != null) StopCoroutine(_hitRoutine);
+            _hitRoutine = null;
+            IsHitReacting = false;
+            moveDirection = Vector2.zero;
+            StopMoveAcceleration();
+            if (_rb != null) _rb.simulated = false;
+            if (animator != null) animator.SetBool("isMove", false);
+            if (Managers.ActivePlayer == this) Managers.ActivePlayer = null;
+            if (_currentInteractableTarget != null)
+            {
+                _currentInteractableTarget = null;
+                OnInteractableDetected?.Invoke(null);
+            }
+            if (hitReaction != null)
+                StartCoroutine(hitReaction.PlayDeath("Base Layer.Player_DIE"));
             OnPlayerDied?.Invoke();
         }
 
@@ -348,6 +424,7 @@ namespace Domain.Player
 
         void OnInteract()
         {
+            if (IsDead) return;
             Debug.Log("Interact key pressed.");
 
             if (_currentInteractableTarget != null)

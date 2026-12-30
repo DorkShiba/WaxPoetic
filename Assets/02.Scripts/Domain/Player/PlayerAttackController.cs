@@ -5,7 +5,7 @@ using Systems;
 
 namespace Domain.Player
 {
-    public class AttackController : MonoBehaviour
+    public class PlayerAttackController : MonoBehaviour
     {
         [SerializeField] private PlayerData playerData;
         [SerializeField] private Animator animator;
@@ -60,12 +60,12 @@ namespace Domain.Player
 
         private void OnAttackPerformed(int skillIndex)
         {
-            if (player != null && player.IsHitReacting) return;
+            if (player != null && (player.IsDead || player.IsHitReacting)) return;
             if (!isActiveAndEnabled || IsAttacking || (dash != null && dash.IsDashing)) return;
             if (skillIndex < 0 || skillIndex >= skills.Length) return;
             if (animator == null || playerData == null)
             {
-                Debug.LogError("[AttackController] Assign Animator and Player Data.", this);
+                Debug.LogError("[PlayerAttackController] Assign Animator and Player Data.", this);
                 return;
             }
             // Validate all ranges before accepting input, so missing setup cannot consume a skill.
@@ -73,7 +73,7 @@ namespace Domain.Player
             {
                 if (box == null || !box.isActiveAndEnabled)
                 {
-                    Debug.LogError("[AttackController] Assign all six active HitboxControllers.", this);
+                    Debug.LogError("[PlayerAttackController] Assign all six active HitboxControllers.", this);
                     return;
                 }
             }

@@ -6,11 +6,11 @@ namespace Domain.Combat
     // Attach to the GameObject with the Animator. All events take attack IDs 1 through 6.
     public class AttackAnimationEvents : MonoBehaviour
     {
-        [SerializeField] private AttackController attacks;
+        [SerializeField] private PlayerAttackController attacks;
         private void Awake()
         {
-            if (attacks == null) attacks = GetComponentInParent<AttackController>();
-            if (attacks == null) Debug.LogError("[AttackAnimationEvents] Assign AttackController.", this);
+            if (attacks == null) attacks = GetComponentInParent<PlayerAttackController>();
+            if (attacks == null) Debug.LogError("[AttackAnimationEvents] Assign PlayerAttackController.", this);
         }
         public void BeginHit(int attackId)
         {
